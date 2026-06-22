@@ -1,0 +1,95 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Salary>
+
+@{
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+    ViewBag.Title = "My Salary";
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white">
+            <i class="bi bi-cash-stack"></i>
+            My Salary
+        </h2>
+    </div>
+
+    <div class="card bg-dark border-0 shadow-lg">
+
+        <div class="card-body">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Year</th>
+                        <th>Basic</th>
+                        <th>Bonus</th>
+                        <th>Deduction</th>
+                        <th>Final Salary</th>
+                        <th>Slip</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Count > 0)
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Month</td>
+
+                                <td>@item.Year</td>
+
+                                <td>
+                                    ₹@item.BasicSalary
+                                </td>
+
+                                <td class="text-success">
+                                    ₹@item.Bonus
+                                </td>
+
+                                <td class="text-danger">
+                                    ₹@item.Deduction
+                                </td>
+
+                                <td class="fw-bold text-info">
+                                    ₹@item.FinalSalary
+                                </td>
+                                <td>
+                                    <a asp-action="DownloadSalarySlip"
+                                       asp-route-id="@item.SalaryId"
+                                       class="btn btn-sm btn-success">
+                                        <i class="bi bi-download"></i>
+                                        PDF
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-secondary">
+                                No Salary Records Found
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

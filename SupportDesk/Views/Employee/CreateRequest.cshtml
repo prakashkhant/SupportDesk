@@ -1,0 +1,73 @@
+﻿@model Service
+
+@{
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+    ViewBag.Title = "Create Request";
+}
+
+<div class="container py-4">
+
+    <div class="card bg-dark text-light p-4 rounded-4">
+
+        <h2 class="mb-4">
+            Create Service Request
+        </h2>
+
+        <form method="post">
+
+            <input type="hidden"
+                   name="serviceId"
+                   value="@Model.ServiceId" />
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Service Name
+                </label>
+
+                <input class="form-control"
+                       value="@Model.ServiceName"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Category
+                </label>
+
+                <input class="form-control"
+                       value="@(Model.Category != null ? Model.Category.CategoryName : "General")"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea class="form-control"
+                          name="description"
+                          rows="5"
+                          
+                          minlength="10"
+                          maxlength="500"></textarea>
+
+                <span class="text-danger">
+                    @Html.ValidationMessage("description")
+                </span>
+            </div>
+
+            <button class="btn btn-primary">
+                Submit Request
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

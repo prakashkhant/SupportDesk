@@ -1,0 +1,378 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Project\\SupportDesk\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\views\\admin\\addemployee.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\views\\admin\\addemployee.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\views\\admin\\employeedetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\views\\admin\\employeedetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\models\\viewmodels\\employeedetailsvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\models\\viewmodels\\employeedetailsvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\models\\department.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\models\\department.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\models\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\models\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\models\\viewmodels\\employeedashboardvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\models\\viewmodels\\employeedashboardvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\views\\admin\\employees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\views\\admin\\employees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\wwwroot\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\wwwroot\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\supportdesk.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\supportdesk.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\controllers\\api\\incidentapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\controllers\\api\\incidentapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|d:\\project\\supportdesk\\supportdesk\\wwwroot\\css\\login.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{ACCADDD6-4504-4BB9-9814-237ABFE2274C}|SupportDesk\\SupportDesk.csproj|solutionrelative:supportdesk\\wwwroot\\css\\login.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "SupportDesk\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "SupportDesk\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-18T08:56:45.624Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EmployeeDetails.cshtml",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Admin\\EmployeeDetails.cshtml",
+              "RelativeDocumentMoniker": "SupportDesk\\Views\\Admin\\EmployeeDetails.cshtml",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Admin\\EmployeeDetails.cshtml",
+              "RelativeToolTip": "SupportDesk\\Views\\Admin\\EmployeeDetails.cshtml",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAIwFsAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T11:45:40.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "EmployeeDashboardVM.cs",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\ViewModels\\EmployeeDashboardVM.cs",
+              "RelativeDocumentMoniker": "SupportDesk\\Models\\ViewModels\\EmployeeDashboardVM.cs",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\ViewModels\\EmployeeDashboardVM.cs",
+              "RelativeToolTip": "SupportDesk\\Models\\ViewModels\\EmployeeDashboardVM.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAgwAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T10:32:17.389Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AddEmployee.cshtml",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Admin\\AddEmployee.cshtml",
+              "RelativeDocumentMoniker": "SupportDesk\\Views\\Admin\\AddEmployee.cshtml",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Admin\\AddEmployee.cshtml",
+              "RelativeToolTip": "SupportDesk\\Views\\Admin\\AddEmployee.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA0AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T10:21:49.599Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "SupportDesk\\Controllers\\AdminController.cs",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "SupportDesk\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAADsBAAAAAAAAAAAAAGwAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-16T01:05:30.969Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\User.cs",
+              "RelativeDocumentMoniker": "SupportDesk\\Models\\User.cs",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\User.cs",
+              "RelativeToolTip": "SupportDesk\\Models\\User.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAA/wC0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T10:22:40.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Role.cs",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\Role.cs",
+              "RelativeDocumentMoniker": "SupportDesk\\Models\\Role.cs",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\Role.cs",
+              "RelativeToolTip": "SupportDesk\\Models\\Role.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T10:22:49.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "SupportDesk\\Views\\_ViewImports.cshtml",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "SupportDesk\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T11:54:21.428Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "EmployeeDetailsVM.cs",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\ViewModels\\EmployeeDetailsVM.cs",
+              "RelativeDocumentMoniker": "SupportDesk\\Models\\ViewModels\\EmployeeDetailsVM.cs",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\ViewModels\\EmployeeDetailsVM.cs",
+              "RelativeToolTip": "SupportDesk\\Models\\ViewModels\\EmployeeDetailsVM.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAowA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T11:47:26.5Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Department.cs",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\Department.cs",
+              "RelativeDocumentMoniker": "SupportDesk\\Models\\Department.cs",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Models\\Department.cs",
+              "RelativeToolTip": "SupportDesk\\Models\\Department.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAwwAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T11:56:53.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Employees.cshtml",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Admin\\Employees.cshtml",
+              "RelativeDocumentMoniker": "SupportDesk\\Views\\Admin\\Employees.cshtml",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Admin\\Employees.cshtml",
+              "RelativeToolTip": "SupportDesk\\Views\\Admin\\Employees.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAIwDYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T10:46:42.28Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "SupportDesk\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "SupportDesk\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAQwGEAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-17T11:15:17.263Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "style.css",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\wwwroot\\css\\style.css",
+              "RelativeDocumentMoniker": "SupportDesk\\wwwroot\\css\\style.css",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\wwwroot\\css\\style.css",
+              "RelativeToolTip": "SupportDesk\\wwwroot\\css\\style.css",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAIwFgAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-17T11:19:14.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "site.css",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "SupportDesk\\wwwroot\\css\\site.css",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "SupportDesk\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAABkAAAAAAAAAAAAkwCMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-17T11:21:52.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "SupportDesk\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "SupportDesk\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAQwF8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T13:33:38.171Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SupportDesk.csproj",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\SupportDesk.csproj",
+              "RelativeDocumentMoniker": "SupportDesk\\SupportDesk.csproj",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\SupportDesk.csproj",
+              "RelativeToolTip": "SupportDesk\\SupportDesk.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-06-16T05:28:06.123Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "SupportDesk\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "SupportDesk\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAFEAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-07T03:56:24.112Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "login.css",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\wwwroot\\css\\login.css",
+              "RelativeDocumentMoniker": "SupportDesk\\wwwroot\\css\\login.css",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\wwwroot\\css\\login.css",
+              "RelativeToolTip": "SupportDesk\\wwwroot\\css\\login.css",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAqwHUAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-13T13:34:08.593Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "EmployeeController.cs",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Controllers\\EmployeeController.cs",
+              "RelativeDocumentMoniker": "SupportDesk\\Controllers\\EmployeeController.cs",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Controllers\\EmployeeController.cs",
+              "RelativeToolTip": "SupportDesk\\Controllers\\EmployeeController.cs",
+              "ViewState": "AgIAAKcCAAAAAAAAAAAYwLsCAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T10:59:50.513Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "IncidentApiController.cs",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Controllers\\API\\IncidentApiController.cs",
+              "RelativeDocumentMoniker": "SupportDesk\\Controllers\\API\\IncidentApiController.cs",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Controllers\\API\\IncidentApiController.cs",
+              "RelativeToolTip": "SupportDesk\\Controllers\\API\\IncidentApiController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-16T03:28:32.098Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "SupportDesk\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\Project\\SupportDesk\\SupportDesk\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "SupportDesk\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAkwHcAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-13T13:33:54.398Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

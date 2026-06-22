@@ -1,0 +1,161 @@
+﻿@model SupportDesk.Models.ViewModels.EmployeeDetailsVM
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/employee-details.css" />
+<style>
+    .employee-profile {
+    padding: 20px;
+}
+
+.page-title {
+    color: #fff;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.profile-container {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.profile-card {
+    width: 320px;
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,.3);
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    margin: auto;
+    border-radius: 50%;
+    background: #2563EB;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    line-height: 100px;
+}
+
+.profile-card h3 {
+    color: white;
+    margin-top: 20px;
+}
+
+.role {
+    color: #94A3B8;
+    font-size: 16px;
+}
+
+.status {
+    padding: 8px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.active {
+    background: #16A34A;
+    color: white;
+}
+
+.inactive {
+    background: #DC2626;
+    color: white;
+}
+
+.details-card {
+    flex: 1;
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0,0,0,.3);
+
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.detail-item label {
+    display: block;
+    color: #94A3B8;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.detail-item span {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+}
+</style>
+<div class="employee-profile">
+
+    <h2 class="page-title">Employee Profile</h2>
+
+    <div class="profile-container">
+
+        <div class="profile-card">
+            <div class="profile-avatar">
+                @Model.Employee.Name.Substring(0, 1)
+            </div>
+
+            <h3>@Model.Employee.Name</h3>
+
+            <p class="role">
+                @Model.Employee.Role.RoleName
+            </p>
+
+            <span class="status @(Model.Employee.IsActive ? "active" : "inactive")">
+                @(Model.Employee.IsActive ? "Active" : "Inactive")
+            </span>
+        </div>
+
+        <div class="details-card">
+
+            <div class="detail-item">
+                <label>Username</label>
+                <span>@Model.Employee.Username</span>
+            </div>
+
+            <div class="detail-item">
+                <label>Email</label>
+                <span>@Model.Employee.Email</span>
+            </div>
+
+            <div class="detail-item">
+                <label>Phone</label>
+                <span>@Model.Employee.Phone</span>
+            </div>
+
+            <div class="detail-item">
+                <label>Department</label>
+                <span>@Model.Employee.Department.DepartmentName</span>
+            </div>
+
+            <div class="detail-item">
+                <label>Role</label>
+                <span>@Model.Employee.Role.RoleName</span>
+            </div>
+
+            <div class="detail-item">
+                <label>Created Date</label>
+                <span>
+                    @Model.Employee.CreatedDate.ToString("dd MMM yyyy")
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

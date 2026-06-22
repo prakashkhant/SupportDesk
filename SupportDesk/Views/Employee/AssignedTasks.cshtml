@@ -1,0 +1,221 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<ServiceRequest>
+
+@{
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+    ViewBag.Title = "Assigned Tasks";
+}
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="dashboard-title">
+            <i class="bi bi-list-task"></i>
+            Assigned Tasks
+        </h2>
+
+    </div>
+
+    <div class="card custom-card">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee</th>
+                        <th>Service</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th width="220">Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                #@item.RequestId
+                            </td>
+
+                            <td>
+                                @(item.User != null
+                                                            ? item.User.Name
+                                                            : "Employee")
+                                                                     </td>
+
+                            <td>
+                                @(item.Service != null
+                                                            ? item.Service.ServiceName
+                                                            : "Service")
+                        </td>
+
+                            <td>
+                                @item.Description
+                            </td>
+
+                            <td>
+
+                            @if (item.Status == "Resolved")
+                                {
+                                    <span class="badge bg-success">
+                                        Resolved
+                                    </span>
+                                }
+                                else if (item.Status == "In Progress")
+                                {
+                                    <span class="badge bg-primary">
+                                        In Progress
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+                                @item.CreatedDate.ToString("dd MMM yyyy")
+                            </td>
+
+                            <td>
+
+                                <a asp-action="ResolveTask"
+                                   asp-route-id="@item.RequestId"
+                                   class="btn btn-success btn-sm">
+
+                                    Resolved
+
+                                </a>
+
+                                <a asp-action="NotSolved"
+                                   asp-route-id="@item.RequestId"
+                                   class="btn btn-danger btn-sm">
+
+                                    Not Solved
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+           
+        </div>
+
+    </div>
+    <h3 class="text-white mt-5 mb-3">
+        Assigned Incidents
+    </h3>
+
+    <table class="table table-dark table-hover">
+
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Created Date</th>
+                <th>Chat</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in ViewBag.Incidents)
+            {
+                <tr>
+
+                    <td>@item.Title</td>
+
+                    <td>@item.Priority</td>
+
+                    <td>@item.Status</td>
+
+                    <td>
+                        @item.CreatedDate.ToString("dd MMM yyyy")
+                    </td>
+
+                    <td>
+
+                        <a asp-action="IncidentChat"
+                           asp-route-id="@item.IncidentId"
+                           class="btn btn-primary btn-sm">
+
+                            Chat
+
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        <a asp-action="ResolveIncident"
+                           asp-route-id="@item.IncidentId"
+                           class="btn btn-success btn-sm">
+
+                            Resolve
+
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+</div>
+
+<style>
+
+    body {
+        background: #071A2B;
+        color: white;
+    }
+
+    .custom-card {
+        background: #0F172A;
+        border-radius: 20px;
+        border: 1px solid #1E293B;
+        overflow: hidden;
+    }
+
+    .dashboard-title {
+        font-weight: 700;
+    }
+
+    .table thead {
+        background: #1E293B;
+    }
+
+    .table tbody tr:hover {
+        background: #162033;
+    }
+
+</style>

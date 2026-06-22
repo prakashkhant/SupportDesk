@@ -1,0 +1,149 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<SupportDesk.Models.AssetRequest>
+
+@{
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+    ViewBag.Title = "Asset Requests";
+}
+
+<h2 class="mb-4">Employee Asset Requests</h2>
+
+<table class="table table-dark table-hover">
+
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Asset Type</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.User.Name</td>
+                <td>@item.AssetType</td>
+                <td>@item.Reason</td>
+                <td>
+                    @if (item.Status == "Approved")
+                    {
+                        <span class="status-approved">Approved</span>
+                    }
+                    else if (item.Status == "Rejected")
+                    {
+                        <span class="status-rejected">Rejected</span>
+                    }
+                    else
+                    {
+                        <span class="status-pending">Pending</span>
+                    }
+                </td>
+                <td>@item.RequestDate.ToString("dd MMM yyyy")</td>
+
+                
+
+                <td>
+                    @if (item.Status == "Pending")
+                    {
+                        <a asp-action="ApproveAsset"
+                           asp-route-id="@item.RequestId"
+                           class="btn btn-approve">
+                            Approve
+                        </a>
+
+                        <a asp-action="RejectAsset"
+                           asp-route-id="@item.RequestId"
+                           class="btn btn-reject">
+                            Reject
+                        </a>
+                    }else
+                    {
+                        <span class="status-approved">Done</span>
+                    }
+                </td>
+            </tr>
+        }
+       
+    </tbody>
+
+</table>
+
+<style>
+    /* ===== STATUS BADGES ===== */
+
+    .status-approved {
+        background: rgba(34, 197, 94, 0.15);
+        color: #22C55E;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+        display: inline-block;
+    }
+
+    .status-rejected {
+        background: rgba(239, 68, 68, 0.15);
+        color: #EF4444;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        display: inline-block;
+    }
+
+    .status-pending {
+        background: rgba(245, 158, 11, 0.15);
+        color: #F59E0B;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        display: inline-block;
+    }
+
+    /* ===== ACTION BUTTONS ===== */
+
+    .btn-approve {
+        background: #22C55E;
+        color: white;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-approve:hover {
+            background: #16A34A;
+            transform: scale(1.03);
+        }
+
+    .btn-reject {
+        background: #EF4444;
+        color: white;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-reject:hover {
+            background: #DC2626;
+            transform: scale(1.03);
+        }
+</style>

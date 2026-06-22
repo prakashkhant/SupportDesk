@@ -1,0 +1,229 @@
+﻿@model Incident
+
+@{
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+<style>
+
+    .chat-container {
+        background: #0F172A;
+        padding: 20px;
+        border-radius: 16px;
+        color: white;
+        max-width: 850px;
+        margin: auto;
+        border: 1px solid #1E293B;
+    }
+
+    .chat-title {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    /* BADGES */
+
+    .chat-badges {
+        margin-bottom: 16px;
+    }
+
+    .chat-badges .badge {
+        font-size: 12px;
+        padding: 7px 12px;
+        border-radius: 30px;
+    }
+
+    /* CHAT AREA */
+
+    .chat-messages {
+        height: 300px;
+        overflow-y: auto;
+        padding: 12px;
+        background: #020617;
+        border-radius: 14px;
+        margin-bottom: 16px;
+    }
+
+    /* SCROLLBAR */
+
+    .chat-messages::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 20px;
+    }
+
+    /* MESSAGE BUBBLE */
+
+    .chat-bubble {
+        max-width: 260px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        color: white;
+        word-break: break-word;
+    }
+
+    .my-message {
+        background: #2563EB;
+    }
+
+    .other-message {
+        background: #1E293B;
+    }
+
+    .sender-name {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .chat-time {
+        font-size: 10px;
+        opacity: 0.7;
+        margin-top: 6px;
+    }
+
+    /* INPUT */
+
+    .chat-input {
+        background: #020617;
+        border: 1px solid #334155;
+        color: white;
+        height: 42px;
+        border-radius: 10px;
+    }
+
+    .chat-input:focus {
+        background: #020617;
+        color: white;
+        border-color: #3B82F6;
+        box-shadow: none;
+    }
+
+    .btn-send {
+        border-radius: 10px;
+        padding: 8px 18px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    /* BOTTOM */
+
+    .bottom-section {
+        margin-top: 14px;
+    }
+
+</style>
+<div class="chat-container">
+
+    <h2 class="chat-title">
+        @Model.Title
+    </h2>
+
+    <div class="chat-badges">
+
+        <span class="badge bg-warning text-dark">
+            @Model.Status
+        </span>
+
+        <span class="badge bg-danger">
+            @Model.Priority
+        </span>
+
+    </div>
+
+    <!-- CHAT MESSAGES -->
+
+    <div class="chat-messages">
+
+        @foreach (var msg in Model.Messages.OrderBy(x => x.SentAt))
+        {
+            bool isMine = msg.Sender.Username == User.Identity.Name;
+
+            <div class="d-flex @(isMine ? "justify-content-end" : "justify-content-start") mb-3">
+
+                <div class="chat-bubble @(isMine ? "my-message" : "other-message")">
+
+                    <div class="sender-name">
+                        @msg.Sender.Name
+                    </div>
+
+                    <div>
+                        @msg.Message
+                    </div>
+
+                    <div class="chat-time">
+                        @msg.SentAt.ToString("hh:mm tt")
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <!-- SEND FORM -->
+
+    <form asp-action="SendIncidentMessage"
+          method="post">
+
+        <input type="hidden"
+               name="incidentId"
+               value="@Model.IncidentId" />
+
+        <div class="d-flex gap-2 align-items-center">
+
+            <input type="text"
+                   name="message"
+                   class="form-control chat-input"
+                   placeholder="Type message..."
+                   minlength="1"
+                   maxlength="300" />
+
+            <button class="btn btn-primary btn-send">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- BOTTOM -->
+
+    <div class="bottom-section d-flex justify-content-between align-items-center flex-wrap">
+
+        @* <a asp-action="ResolveIncident"
+           asp-route-id="@Model.IncidentId"
+           class="btn btn-success">
+
+            Resolve Incident
+
+        </a> *@
+
+        <p class="text-secondary m-0">
+
+            Created:
+            @Model.CreatedDate.ToString("dd MMM yyyy hh:mm tt")
+
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+    window.onload = function () {
+
+        var chatBox = document.querySelector(".chat-messages");
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+    };
+
+</script>

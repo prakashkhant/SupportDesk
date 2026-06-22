@@ -1,0 +1,85 @@
+﻿@model SupportDesk.Models.Leave
+
+@{
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card bg-dark text-white shadow p-4">
+
+        <h2 class="mb-4">
+            Apply Leave
+        </h2>
+
+        <form method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Reason
+                </label>
+
+                <textarea asp-for="Reason"
+                          class="form-control"></textarea>
+
+                <span asp-validation-for="Reason"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    From Date
+                </label>
+
+                <input asp-for="FromDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="FromDate"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    To Date
+                </label>
+
+                <input asp-for="ToDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="ToDate"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Apply Leave
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

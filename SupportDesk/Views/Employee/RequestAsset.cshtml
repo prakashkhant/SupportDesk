@@ -1,0 +1,36 @@
+﻿@model SupportDesk.Models.AssetRequest
+
+@{
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+    ViewBag.Title = "Request Asset";
+}
+
+<h2 class="mb-4">Request New Asset</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Asset Type</label>
+
+        <select name="AssetType" class="form-control">
+            <option>Laptop</option>
+            <option>Mouse</option>
+            <option>Keyboard</option>
+            <option>Monitor</option>
+            <option>Headphone</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Reason</label>
+
+        <textarea name="Reason"
+                  class="form-control"
+                  rows="4"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Submit Request
+    </button>
+
+</form>

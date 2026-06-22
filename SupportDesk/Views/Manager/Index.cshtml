@@ -1,0 +1,319 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model SupportDesk.Models.ViewModels.ManagerDashboardVM
+
+@{
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+    ViewBag.Title = "Manager Dashboard";
+}
+
+<style>
+    .card-box {
+        background: #0F172A;
+        border-radius: 14px;
+        padding: 20px;
+        color: white;
+        margin-bottom: 20px;
+        border: 1px solid #1E293B;
+        transition: 0.3s;
+    }
+
+        .card-box:hover {
+            transform: translateY(-4px);
+            border-color: #3B82F6;
+        }
+
+    .box {
+        background: #0F172A;
+        padding: 20px;
+        border-radius: 14px;
+        border: 1px solid #1E293B;
+    }
+
+    .chart-box {
+        width: 280px;
+        height: 280px;
+        margin: auto;
+        background: #1E293B;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .table {
+        color: white;
+    }
+
+    .nav-tabs .nav-link {
+        color: #CBD5E1;
+        border: none;
+    }
+
+        .nav-tabs .nav-link.active {
+            background: #3B82F6;
+            color: white;
+            border-radius: 8px;
+        }
+</style>
+
+<!-- CARDS -->
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card-box">
+            <h6>Total Requests</h6>
+            <h3>@Model.TotalRequests</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box">
+            <h6>Pending Requests</h6>
+            <h3>@Model.PendingRequests</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box">
+            <h6>Open Incidents</h6>
+            <h3>@Model.OpenIncidents</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box">
+            <h6>Pending Leaves</h6>
+            <h3>@Model.PendingLeaves</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- TABS -->
+<ul class="nav nav-tabs mb-3">
+
+    <li class="nav-item">
+        <button class="nav-link active"
+                data-bs-toggle="tab"
+                data-bs-target="#overview">
+            Overview
+        </button>
+    </li>
+
+    <li class="nav-item">
+        <button class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#requests">
+            Requests
+        </button>
+    </li>
+
+    <li class="nav-item">
+        <button class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#incidents">
+            Incidents
+        </button>
+    </li>
+
+    <li class="nav-item">
+        <button class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#leaves">
+            Leaves
+        </button>
+    </li>
+
+</ul>
+
+<div class="tab-content">
+
+    <!-- OVERVIEW -->
+    <div class="tab-pane fade show active" id="overview">
+
+        <div class="box">
+
+            <div class="row mt-4">
+
+                <!-- REQUEST CHART -->
+                <div class="col-md-6">
+
+                    <div class="chart-box">
+
+                        <h6 class="text-center text-white">
+                            Service Requests
+                        </h6>
+
+                        <canvas id="requestChart"></canvas>
+
+                    </div>
+
+                </div>
+
+                <!-- INCIDENT CHART -->
+                <div class="col-md-6">
+
+                    <div class="chart-box">
+
+                        <h6 class="text-center text-white">
+                            Incidents
+                        </h6>
+
+                        <canvas id="incidentChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REQUESTS -->
+    <div class="tab-pane fade" id="requests">
+
+        <div class="box">
+
+            <h5>Recent Service Requests</h5>
+
+            <table class="table table-dark table-hover">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+
+                @foreach (var item in Model.RecentRequests)
+                {
+                    <tr>
+                        <td>#@item.RequestId</td>
+                        <td>@item.Status</td>
+                        <td>@item.CreatedDate.ToShortDateString()</td>
+                    </tr>
+                }
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- INCIDENTS -->
+    <div class="tab-pane fade" id="incidents">
+
+        <div class="box">
+
+            <h5>Recent Incidents</h5>
+
+            <table class="table table-dark table-hover">
+
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                </tr>
+
+                @foreach (var item in Model.RecentIncidents)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.Status</td>
+                    </tr>
+                }
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- LEAVES -->
+    <div class="tab-pane fade" id="leaves">
+
+        <div class="box">
+
+            <h5>Pending Leave Requests</h5>
+
+            <table class="table table-dark table-hover">
+
+                <tr>
+                    <th>User</th>
+                    <th>Status</th>
+                </tr>
+
+                @foreach (var item in Model.RecentLeaves)
+                {
+                    <tr>
+                        <td>@item.UserId</td>
+                        <td>@item.Status</td>
+                    </tr>
+                }
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // REQUEST CHART
+
+    var ctx = document.getElementById('requestChart');
+
+    new Chart(ctx, {
+
+        type: 'doughnut',
+
+        data: {
+            labels: ['Pending', 'Resolved'],
+            datasets: [{
+                data: [
+                    @Model.PendingRequests,
+                    @Model.ResolvedRequests
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+
+    });
+
+    // INCIDENT CHART
+
+    var ctx2 = document.getElementById('incidentChart');
+
+    new Chart(ctx2, {
+
+        type: 'doughnut',
+
+        data: {
+            labels: ['Open', 'In Progress', 'Resolved'],
+            datasets: [{
+                data: [
+                    @Model.OpenIncidents,
+                    @Model.InProgressIncidents,
+                    @Model.ResolvedIncidents
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+
+    });
+
+</script>

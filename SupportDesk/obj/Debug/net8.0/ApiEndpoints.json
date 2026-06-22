@@ -1,0 +1,59 @@
+[
+  {
+    "ContainingType": "SupportDesk.Controllers.API.IncidentApiController",
+    "Method": "GetIncidents",
+    "RelativePath": "api/IncidentApi",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SupportDesk.Controllers.API.MobileApiController",
+    "Method": "AllIncidents",
+    "RelativePath": "api/MobileApi/allincidents",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SupportDesk.Controllers.API.MobileApiController",
+    "Method": "EmployeeIncidents",
+    "RelativePath": "api/MobileApi/employeeincidents/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SupportDesk.Controllers.API.MobileApiController",
+    "Method": "Login",
+    "RelativePath": "api/MobileApi/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "username",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "password",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,183 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model SupportDesk.Models.ViewModels.EmployeeDashboardVM
+@{
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+    ViewBag.Title = "Dashboard";
+}
+
+@{
+    ViewData["Title"] = "Employee Dashboard";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<div class="container py-4">
+
+    <h2 class="dashboard-title">
+        <i class="bi bi-person-workspace"></i> Employee Dashboard
+    </h2>
+
+    <!-- CARDS -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <div class="card-icon">
+                    <i class="bi bi-ticket-detailed"></i>
+                </div>
+                <div class="card-number">@Model.TotalRequests</div>
+                <div class="card-title">Total Requests</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <div class="card-icon">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+                <div class="card-number">@Model.PendingRequests</div>
+                <div class="card-title">Pending Requests</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <div class="card-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div class="card-number">@Model.ResolvedRequests</div>
+                <div class="card-title">Resolved Requests</div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card-box">
+                <div class="card-icon">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <div class="card-number">@Model.TotalIncidents</div>
+                <div class="card-title">Total Incidents</div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card-box">
+                <div class="card-icon">
+                    <i class="bi bi-currency-rupee"></i>
+                </div>
+
+                <div class="card-number">
+                    ₹@Model.LastSalary
+                </div>
+
+                <div class="card-title">
+                    Latest Salary
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card-box">
+                <div class="card-icon">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <div class="card-number">@Model.TotalLeaves</div>
+                <div class="card-title">Leave Requests</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- REQUEST TABLE -->
+    <div class="table-section">
+        <h4 class="section-title">
+            <i class="bi bi-ticket"></i> Recent Service Requests
+        </h4>
+
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.RecentRequests)
+                {
+                    <tr>
+                        <td>@item.Description</td>
+                        <td>
+                            @if (item.Status == "Pending")
+                            {
+                                <span class="badge-pending">@item.Status</span>
+                            }
+                            else
+                            {
+                                <span class="badge-resolved">@item.Status</span>
+                            }
+                        </td>
+                        <td>@item.CreatedDate.ToString("dd MMM yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- INCIDENT TABLE -->
+    <div class="table-section">
+        <h4 class="section-title">
+            <i class="bi bi-exclamation-octagon"></i> Recent Incidents
+        </h4>
+
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.RecentIncidents)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>
+                            <span class="badge-open">@item.Status</span>
+                        </td>
+                        <td>@item.CreatedDate.ToString("dd MMM yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- LEAVE TABLE -->
+    <div class="table-section">
+        <h4 class="section-title">
+            <i class="bi bi-calendar2-week"></i> Recent Leave Requests
+        </h4>
+
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>Reason</th>
+                    <th>From</th>
+                    <th>To</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.RecentLeaves)
+                {
+                    <tr>
+                        <td>@item.Reason</td>
+                        <td>@item.FromDate.ToString("dd MMM yyyy")</td>
+                        <td>@item.ToDate.ToString("dd MMM yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

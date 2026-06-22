@@ -1,0 +1,63 @@
+﻿<section class="container-fluid mt-4">
+    <div class="row">
+
+        <!-- 📂 Sticky Sidebar -->
+        <div class="col-md-3 sidebar">
+            <h5 class="mb-3">Categories</h5>
+
+            <ul class="list-group category-list">
+                <li class="list-group-item">
+                    <a href="/Knowledge">All</a>
+                </li>
+
+                @foreach (var cat in ViewBag.Categories)
+                {
+                    <li class="list-group-item">
+                        <a href="/Knowledge?categoryId=@cat.CategoryId">
+                            @cat.CategoryName
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <!-- 📚 Articles -->
+        <div class="col-md-9 article-section">
+
+            <h4 class="mb-4"> Articles</h4>
+
+            @foreach (var item in Model)
+            {
+                <div class="article-item">
+
+                    <!-- 📂 Category (TOP) -->
+                    <div class="article-category">
+                        @item.Category?.CategoryName
+                    </div>
+
+                    <!-- 📝 Title -->
+                    <h5>
+                        <a href="/Knowledge/Details/@item.ArticleId" class="article-link">
+                            @item.Title
+                        </a>
+                    </h5>
+                    <!-- 📄 Description -->
+                    <p>
+                        @(item.Content.Length > 150
+                                            ? item.Content.Substring(0, 150) + "..."
+                                            : item.Content)
+                </p>
+
+                    <!-- 👍 Actions -->
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-sm btn-outline-primary">
+                            👍 Helpful
+                        </button>
+                    </div>
+
+                </div>
+                        }
+        </div>
+
+    </div>
+</section>

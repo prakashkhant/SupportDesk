@@ -1,0 +1,141 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Incident
+
+@{
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<style>
+
+    .incident-box {
+        background: #0F172A;
+        padding: 30px;
+        border-radius: 18px;
+        max-width: 700px;
+        margin: auto;
+        border: 1px solid #1E293B;
+    }
+
+    .incident-title {
+        color: white;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        color: #CBD5E1;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        background: #020617;
+        border: 1px solid #334155;
+        color: white;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: #020617;
+            color: white;
+            border-color: #3B82F6;
+            box-shadow: none;
+        }
+
+    .btn-submit {
+        background: #2563EB;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 12px;
+        font-weight: 600;
+    }
+
+        .btn-submit:hover {
+            background: #1D4ED8;
+        }
+
+</style>
+
+<div class="incident-box">
+
+    <h2 class="incident-title">
+        <i class="bi bi-exclamation-triangle"></i>
+        Raise New Incident
+    </h2>
+
+    <form asp-action="CreateIncident"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Title
+            </label>
+
+            <input asp-for="Title"
+                   class="form-control"
+                   required />
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Description
+            </label>
+
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="5"
+                      required></textarea>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                Priority
+            </label>
+
+            <select asp-for="Priority"
+                    class="form-select">
+
+                <option>Low</option>
+
+                <option>Medium</option>
+
+                <option>High</option>
+
+                <option>Critical</option>
+
+            </select>
+
+        </div>
+        <div class="mb-3">
+
+            <label class="form-label">
+                Incident Image
+            </label>
+
+            <input type="file"
+                   name="ImageFile"
+                   class="form-control" />
+
+        </div>
+        <button class="btn btn-submit">
+
+            Submit Incident
+
+        </button>
+
+    </form>
+
+</div>

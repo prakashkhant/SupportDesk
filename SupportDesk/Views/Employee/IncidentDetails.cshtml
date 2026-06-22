@@ -1,0 +1,61 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Incident
+
+@{
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+<div class="card bg-dark text-white p-4 rounded-4">
+
+    <h2 class="mb-4">
+        Incident Details
+    </h2>
+
+    <div class="mb-3">
+        <strong>Title:</strong>
+        @Model.Title
+    </div>
+
+    <div class="mb-3">
+        <strong>Description:</strong>
+        @Model.Description
+    </div>
+
+    <div class="mb-3">
+        <strong>Priority:</strong>
+        @Model.Priority
+    </div>
+
+    <div class="mb-3">
+        <strong>Status:</strong>
+        @Model.Status
+    </div>
+
+    <div class="mb-3">
+        <strong>Created Date:</strong>
+        @Model.CreatedDate
+    </div>
+
+    <div class="mb-3">
+        <strong>Assigned To:</strong>
+        @(Model.AssignedEmployee != null
+                ? Model.AssignedEmployee.Name
+                : "Not Assigned")
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <div class="mt-4">
+
+            <img src="@Model.ImagePath"
+                 width="350"
+                 class="img-thumbnail rounded" />
+
+        </div>
+    }
+
+</div>

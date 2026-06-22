@@ -1,0 +1,117 @@
+﻿@model Incident
+
+@{
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card bg-dark text-white p-4 rounded-4">
+
+        <h3 class="mb-4">
+            Create Incident
+        </h3>
+        <form asp-action="CreateIncident"
+              method="post"
+              enctype="multipart/form-data">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Title"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Title"
+                       class="form-control"
+                       maxlength="100" />
+
+                <span asp-validation-for="Title"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Description"
+                       class="form-label">
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="5"
+                          maxlength="500">
+                </textarea>
+
+                <span asp-validation-for="Description"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Priority"
+                       class="form-label">
+                </label>
+
+                <select asp-for="Priority"
+                        class="form-select">
+
+                    <option value="">
+                        Select Priority
+                    </option>
+
+                    <option value="Low">
+                        Low
+                    </option>
+
+                    <option value="Medium">
+                        Medium
+                    </option>
+
+                    <option value="High">
+                        High
+                    </option>
+
+                    <option value="Critical">
+                        Critical
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="Priority"
+                      class="text-danger">
+                </span>
+
+            </div>
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Incident Image
+                </label>
+
+                <input type="file"
+                       name="ImageFile"
+                       class="form-control" />
+
+            </div>
+            <button class="btn btn-primary">
+                Submit
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

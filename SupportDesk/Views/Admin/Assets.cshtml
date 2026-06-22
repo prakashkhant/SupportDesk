@@ -1,0 +1,121 @@
+﻿@model IEnumerable<SupportDesk.Models.Asset>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Assets";
+}
+
+<h2 class="mb-4">Asset Management</h2>
+
+<div class="d-flex gap-2 mb-3">
+
+    <a asp-action="AddAsset"
+       class="btn btn-primary">
+        Add New Asset
+    </a>
+
+    <a asp-action="Assets"
+       class="btn btn-secondary">
+        All
+    </a>
+
+    <a asp-action="Assets"
+       asp-route-status="Available"
+       class="btn btn-success">
+        Available
+    </a>
+
+    <a asp-action="Assets"
+       asp-route-status="Assigned"
+       class="btn btn-warning">
+        Assigned
+    </a>
+
+</div>
+
+<table class="table table-dark table-hover">
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Serial</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Assigned To</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.AssetName</td>
+                <td>@item.AssetType</td>
+                <td>@item.SerialNumber</td>
+                <td>₹ @item.Price</td>
+
+                <td>
+                    @if (item.Status == "Assigned")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Assigned
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">
+                            Available
+                        </span>
+                    }
+            </td>
+
+            <td>
+                @(item.User != null
+                                ? item.User.Name
+                                : "Not Assigned")
+            </td>
+
+                <td>
+
+                @if (item.Status == "Assigned")
+                    {
+                        <span class="badge bg-info">
+                            Already Assigned
+                        </span>
+                    }
+                    else
+                    {
+                        <a asp-action="AssignAsset"
+                           asp-route-id="@item.AssetId"
+                           class="btn btn-warning btn-sm">
+                            Assign
+                        </a>
+                    }
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+<div class="mt-4 d-flex gap-2">
+
+    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+    {
+        <a asp-action="Assets"
+           asp-route-page="@i"
+           asp-route-status="@ViewBag.Status"
+           class="btn @(ViewBag.CurrentPage == i ? "btn-primary" : "btn-secondary")">
+
+            @i
+
+        </a>
+    }
+
+</div>

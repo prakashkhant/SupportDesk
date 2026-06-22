@@ -1,0 +1,234 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewBag.Title - SupportDesk</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="~/css/empDashboard.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo d-flex align-items-center">
+            <img src="~/images/logo.png" width="40" class="me-2" />
+            <h5 class="m-0 text-info">SupportDesk</h5>
+        </div>
+
+        <a href="@Url.Action("Index", "Employee")"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        
+            <a asp-controller="Employee" asp-action="Services">
+                <i class="bi bi-grid"></i>
+                <span>Services</span>
+            </a>
+            <a asp-controller="Employee" asp-action="Requests">
+                <i class="bi bi-ticket-detailed"></i>
+                <span>My Requests</span>
+            </a>
+            <a asp-controller="Employee"
+               asp-action="AssignedTasks">
+
+                <i class="bi bi-list-task"></i>
+                <span>Assigned Tasks</span>
+
+            </a>
+            <a asp-controller="Employee" asp-action="Leaves">
+                <i class="bi bi-calendar-check"></i>
+                Leaves
+            </a>
+        <a asp-controller="Employee"
+           asp-action="MySalary">
+
+            <i class="bi bi-cash-stack"></i>
+            My Salary
+
+        </a>
+        <a asp-controller="Employee"
+           asp-action="Incidents">
+
+            <i class="bi bi-exclamation-octagon"></i>
+            Incidents
+
+        </a>        <a asp-controller="Employee" asp-action="MyAssets">
+            <i class="bi bi-laptop"></i>
+            My Assets
+        </a>
+
+        <a asp-controller="Employee" asp-action="RequestAsset">
+            <i class="bi bi-bag-plus"></i>
+            Request Asset
+        </a>
+
+        <a asp-controller="Employee" asp-action="AssetHistory">
+            <i class="bi bi-clock-history"></i>
+            Asset History
+        </a>
+       
+        <a href="@Url.Action("Logout", "Account")"
+           onclick="return confirm('Are you sure you want to logout?')">
+
+            <i class="bi bi-box-arrow-right text-danger"></i>
+            Logout
+
+        </a>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <div class="topbar d-flex justify-content-between align-items-center">
+            <h5 class="text-white">Welcome, @Context.Session.GetString("Name")</h5>
+
+            <div class="d-flex align-items-center gap-3">
+
+
+
+                <div class="dropdown position-relative">
+                    <button class="btn btn-dark position-relative"
+                            data-bs-toggle="dropdown">
+
+                        <i class="bi bi-bell-fill"></i>
+
+                        @if (ViewBag.NotificationCount > 0)
+                        {
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+                                @ViewBag.NotificationCount
+
+                            </span>
+                        }
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end show-on-top notification-dropdown">
+                        @if (ViewBag.Notifications != null)
+                        {
+                            @foreach (var item in ViewBag.Notifications)
+                            {
+                                <li>
+
+                                    <a class="dropdown-item text-wrap"
+                                       href="@Url.Action("ReadNotification", "Employee", new { id = item.NotificationId })">
+
+                                        <strong>@item.Title</strong>
+
+                                        <br />
+
+                                        <small>
+                                            @item.Message
+                                        </small>
+
+                                    </a>
+
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li>
+                                <span class="dropdown-item">
+                                    No Notifications
+                                </span>
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+                <div class="dropdown">
+                    <div class="d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                        <span>(@Context.Session.GetString("Role"))</span>
+                    </div>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li><a class="dropdown-item" href="#">Settings</a></li>
+
+                        <li>
+                            <a href="#"
+                               data-bs-toggle="modal"
+                               data-bs-target="#logoutModal">
+
+                                <i class="bi bi-box-arrow-right text-danger"></i>
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="p-4">
+            @RenderBody()
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <div class="modal fade" id="logoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content bg-dark text-white">
+
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title">
+                        Confirm Logout
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    Are you sure you want to logout?
+                </div>
+
+                <div class="modal-footer border-secondary">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <a href="@Url.Action("Logout", "Account")"
+                       class="btn btn-danger">
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    @* <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> *@
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

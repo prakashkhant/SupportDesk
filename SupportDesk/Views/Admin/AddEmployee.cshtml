@@ -1,0 +1,112 @@
+﻿@model User
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var roles = ViewBag.Roles as List<Role>;
+    var departments = ViewBag.Departments as List<Department>;
+}
+
+<h2 class="mb-4">Add Employee</h2>
+
+<form method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger mb-3">
+    </div>
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name"
+               class="form-control" />
+        <span asp-validation-for="Name"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Username</label>
+        <input asp-for="Username"
+               class="form-control" />
+        <span asp-validation-for="Username"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email"
+               class="form-control" />
+        <span asp-validation-for="Email"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Phone</label>
+        <input asp-for="Phone"
+               class="form-control" />
+        <span asp-validation-for="Phone"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        <input asp-for="PasswordHash"
+               type="password"
+               class="form-control" />
+        <span asp-validation-for="PasswordHash"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Department</label>
+
+        <select asp-for="DepartmentId"
+                class="form-select">
+
+            <option value="">Select Department</option>
+
+            @foreach (var dep in departments)
+            {
+                <option value="@dep.DepartmentId">
+                    @dep.DepartmentName
+                </option>
+            }
+
+        </select>
+
+        <span asp-validation-for="DepartmentId"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Role</label>
+
+        <select asp-for="RoleId"
+                class="form-select">
+
+            <option value="">Select Role</option>
+
+            @foreach (var role in roles)
+            {
+                <option value="@role.RoleId">
+                    @role.RoleName
+                </option>
+            }
+
+        </select>
+
+        <span asp-validation-for="RoleId"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Save Employee
+    </button>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

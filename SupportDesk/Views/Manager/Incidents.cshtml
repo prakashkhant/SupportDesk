@@ -1,0 +1,351 @@
+﻿@model List<Incident>
+
+@{
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<style>
+
+    /* ===== PAGE TITLE ===== */
+
+    .incident-title {
+        color: #F8FAFC;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 24px;
+    }
+
+    /* ===== TABLE ===== */
+
+    .incident-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 12px;
+        color: #E2E8F0;
+    }
+
+        .incident-table thead tr {
+            background: transparent;
+        }
+
+        .incident-table th {
+            color: #94A3B8;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            padding: 14px;
+        }
+
+        .incident-table td {
+            background: #0F172A;
+            border: none;
+            padding: 16px 14px;
+            vertical-align: middle;
+        }
+
+        .incident-table tbody tr {
+            transition: 0.2s;
+        }
+
+            .incident-table tbody tr:hover td {
+                background: #162033;
+            }
+
+            .incident-table tbody tr td:first-child {
+                border-radius: 14px 0 0 14px;
+            }
+
+            .incident-table tbody tr td:last-child {
+                border-radius: 0 14px 14px 0;
+            }
+
+    /* ===== PRIORITY ===== */
+
+    .priority-low,
+    .priority-medium,
+    .priority-high,
+    .priority-critical,
+    .status-open,
+    .status-progress,
+    .status-resolved {
+        padding: 7px 14px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .priority-low {
+        background: #334155;
+        color: #CBD5E1;
+    }
+
+    .priority-medium {
+        background: rgba(37,99,235,0.18);
+        color: #60A5FA;
+    }
+
+    .priority-high {
+        background: rgba(234,88,12,0.18);
+        color: #FB923C;
+    }
+
+    .priority-critical {
+        background: rgba(220,38,38,0.18);
+        color: #F87171;
+    }
+
+    /* ===== STATUS ===== */
+
+    .status-open {
+        background: rgba(220,38,38,0.18);
+        color: #F87171;
+    }
+
+    .status-progress {
+        background: rgba(217,119,6,0.18);
+        color: #FBBF24;
+    }
+
+    .status-resolved {
+        background: rgba(22,163,74,0.18);
+        color: #4ADE80;
+    }
+
+    /* ===== SELECT ===== */
+
+    .assign-select {
+        background: #020617;
+        border: 1px solid #1E293B;
+        color: #E2E8F0;
+        border-radius: 10px;
+        min-width: 170px;
+        padding: 10px;
+    }
+
+        .assign-select:focus {
+            background: #020617;
+            border-color: #3B82F6;
+            color: white;
+            box-shadow: none;
+        }
+
+    /* ===== BUTTONS ===== */
+
+    .btn-assign {
+        background: #2563EB;
+        border: none;
+        color: white;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .btn-assign:hover {
+            background: #1D4ED8;
+            color: white;
+        }
+
+    .btn-resolve {
+        background: #16A34A;
+        border: none;
+        color: white;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .btn-resolve:hover {
+            background: #15803D;
+            color: white;
+        }
+
+</style>
+
+<h2 class="incident-title">
+    <i class="bi bi-exclamation-octagon"></i>
+    Incident Management
+</h2>
+
+
+<div class="d-flex gap-2 mb-4">
+        <a asp-action="CreateIncident"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-circle"></i>
+            Raise Incident
+
+        </a>
+  
+
+    <a asp-action="MyIncidents"
+       class="btn btn-outline-light">
+
+        My Incidents
+
+    </a>
+
+   
+
+</div>
+<table class="incident-table">
+
+    <thead>
+
+        <tr>
+
+            <th>Title</th>
+            <th>Image</th>
+            <th>Priority</th>
+
+            <th>Status</th>
+
+            <th>Assigned To</th>
+            <th>Created By</th>
+            <th>Assign</th>
+
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Title</td>
+                <td>
+
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath"
+                             width="70"
+                             class="rounded shadow" />
+                    }
+
+                </td>
+                <td>
+
+                    @if (item.Priority == "Low")
+                    {
+                        <span class="priority-low">
+                            Low
+                        </span>
+                    }
+
+                    else if (item.Priority == "Medium")
+                    {
+                        <span class="priority-medium">
+                            Medium
+                        </span>
+                    }
+
+                    else if (item.Priority == "High")
+                    {
+                        <span class="priority-high">
+                            High
+                        </span>
+                    }
+
+                    else
+                    {
+                        <span class="priority-critical">
+                            Critical
+                        </span>
+                    }
+
+                </td>
+
+                <td>
+
+                    @if (item.Status == "Open")
+                    {
+                        <span class="status-open">
+                            Open
+                        </span>
+                    }
+
+                    else if (item.Status == "In Progress")
+                    {
+                        <span class="status-progress">
+                            In Progress
+                        </span>
+                    }
+
+                    else
+                    {
+                        <span class="status-resolved">
+                            Resolved
+                        </span>
+                    }
+
+            </td>
+
+            <td>
+
+                @(item.AssignedEmployee != null
+                                ? item.AssignedEmployee.Name
+                                : "Not Assigned")
+
+            </td>
+            <td>
+                @(item.User != null ? item.User.Name : "User")
+            </td>
+                <td>
+
+                    <form asp-action="AssignIncident"
+                          method="post">
+
+                        <input type="hidden"
+                               name="incidentId"
+                               value="@item.IncidentId" />
+
+                        <div class="d-flex gap-2">
+
+                            <select name="assignedTo"
+                                    class="form-select assign-select">
+
+                            @foreach (var emp in ViewBag.Employees)
+                                {
+                                    <option value="@emp.UserId">
+                                        @emp.Name
+                                    </option>
+                                }
+
+                            </select>
+
+                            <button class="btn btn-assign">
+                                Assign
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </td>
+
+                <td>
+                   
+                    <a asp-action="ResolveIncident"
+                       asp-route-id="@item.IncidentId"
+                       class="btn btn-resolve">
+
+                        Resolve
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

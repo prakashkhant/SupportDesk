@@ -1,0 +1,29 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Service
+
+<h2>Create Service Request</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Service</label>
+        <input class="form-control"
+               value="@Model.ServiceName"
+               readonly />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea class="form-control"
+                  rows="5"></textarea>
+    </div>
+
+    <button class="btn btn-primary">
+        Submit Request
+    </button>
+
+</form>

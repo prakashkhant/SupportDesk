@@ -1,0 +1,52 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model SupportDesk.Models.Asset
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Assign Asset";
+}
+
+<h2 class="mb-4">Assign Asset</h2>
+
+<form method="post">
+
+    <input type="hidden"
+           name="assetId"
+           value="@Model.AssetId" />
+
+    <div class="mb-3">
+        <label>Asset</label>
+
+        <input class="form-control"
+               value="@Model.AssetName"
+               readonly />
+    </div>
+
+    <div class="mb-3">
+
+        <label>Select Employee</label>
+
+        <select name="userId"
+                class="form-control">
+
+            @foreach (var user in ViewBag.Users)
+            {
+                <option value="@user.UserId">
+                    @user.Name
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Assign Asset
+    </button>
+
+</form>

@@ -1,0 +1,90 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Incident>
+
+@{
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h2 class="text-white">
+        My Incidents
+    </h2>
+
+    <a asp-action="CreateIncident"
+       class="btn btn-primary">
+
+        + Create Incident
+
+    </a>
+
+</div>
+
+<table class="table table-dark table-hover">
+
+    <thead>
+
+        <tr>
+
+            <th>Title</th>
+            <th>Image</th>
+
+            <th>Priority</th>
+
+            <th>Status</th>
+            <th></th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Title</td>
+                <td>
+
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath"
+                             width="70"
+                             class="rounded shadow" />
+                    }
+
+                </td>
+                <td>@item.Priority</td>
+
+                <td>@item.Status   </td>
+                <td>
+                    <a asp-action="IncidentDetails"
+                       asp-route-id="@item.IncidentId"
+                       class="btn btn-info btn-sm">
+
+                        Details
+
+                    </a>
+                    <a asp-action="IncidentChat"
+                       asp-route-id="@item.IncidentId"
+                       class="btn btn-info">
+
+                        Chat
+
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

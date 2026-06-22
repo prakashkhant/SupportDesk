@@ -1,0 +1,231 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<ServiceRequest>
+
+@{
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+    ViewBag.Title = "Service Requests";
+}
+
+<style>
+
+    .page-box {
+        background: #0F172A;
+        padding: 25px;
+        border-radius: 14px;
+        border: 1px solid #1E293B;
+    }
+
+    .table-hover tbody tr:hover {
+        background: #1E293B;
+        transition: 0.3s;
+    }
+    .badge-pending {
+        background: orange;
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+
+    .badge-approved {
+        background: #10B981;
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+
+    .badge-pending,
+    .badge-approved,
+    .badge-rejected {
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .badge-rejected {
+        background: #EF4444;
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+
+    .table td,
+    .table th {
+        vertical-align: middle;
+    }
+
+</style>
+
+<div class="page-box">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h3 class="text-white">
+            <i class="bi bi-ticket-detailed"></i>
+            Employee Service Requests
+        </h3>
+
+    </div>
+
+    <table class="table table-dark table-hover align-middle">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Description</th>
+                <th>Assigned To</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th width="320">Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>#@item.RequestId</td>
+
+                    <td>
+                        @(item.User != null ? item.User.Name : "Employee")
+                    </td>
+
+                    <td>
+                        @(item.User?.Department?.DepartmentName ?? "No Department")
+                    </td>
+
+                    <td>@item.Description</td>
+
+                    <td>
+
+                        @if (item.AssignedEmployee != null)
+                        {
+                            <div>
+                                <strong>@item.AssignedEmployee.Name</strong>
+                                <br />
+                                <small class="text-info">
+                                    @item.AssignedEmployee.Department?.DepartmentName
+                                </small>
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="text-warning fw-bold">
+                                Not Assigned
+                            </span>
+                        }
+
+                    </td>
+
+                    <td>
+                        @item.CreatedDate.ToShortDateString()
+                    </td>
+
+                    <td>
+
+                        @if (item.Status == "Approved")
+                        {
+                            <span class="badge-approved">
+                                Approved
+                            </span>
+                        }
+                        else if (item.Status == "Rejected")
+                        {
+                            <span class="badge-rejected">
+                                Rejected
+                            </span>
+                        }
+                        else if (item.Status == "In Progress")
+                        {
+                            <span class="badge bg-warning text-dark">
+                                In Progress
+                            </span>
+                        }
+                        else if (item.Status == "Resolved")
+                        {
+                            <span class="badge bg-info">
+                                Resolved
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge-pending">
+                                Pending
+                            </span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <!-- Assign Dropdown -->
+
+                        <form method="post"
+                              asp-action="AssignRequest"
+                              class="d-flex gap-2 mb-2">
+
+                            <input type="hidden"
+                                   name="requestId"
+                                   value="@item.RequestId" />
+
+                            <select name="assignedTo"
+                                    class="form-select form-select-sm">
+
+                                <option value="">Assign Employee</option>
+
+                                @foreach (var emp in ViewBag.Employees)
+                                {
+                                    <option value="@emp.UserId">
+
+                                        @emp.Name
+                                        -
+                                        @emp.Department?.DepartmentName
+                                        (
+                                        @emp.Role?.RoleName
+                                        )
+
+                                    </option>
+                                }
+
+                            </select>
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-sm">
+
+                                Assign
+
+                            </button>
+
+                        </form>
+
+                        @if (item.Status == "Pending")
+                        {
+                            <a href="@Url.Action("ApproveRequest", "Manager", new { id = item.RequestId })"
+                               class="btn btn-success btn-sm">
+
+                                Approve
+                            </a>
+
+                            <a href="@Url.Action("RejectRequest", "Manager", new { id = item.RequestId })"
+                               class="btn btn-danger btn-sm">
+
+                                Reject
+                            </a>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

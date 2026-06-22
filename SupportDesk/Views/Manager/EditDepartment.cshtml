@@ -1,0 +1,49 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Department
+
+@{
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card bg-dark border-0 shadow">
+
+        <div class="card-body">
+
+            <h3 class="text-white mb-4">
+                Edit Department
+            </h3>
+
+            <form method="post">
+
+                <input type="hidden"
+                       asp-for="DepartmentId" />
+
+                <div class="mb-3">
+
+                    <label class="text-white">
+                        Department Name
+                    </label>
+
+                    <input asp-for="DepartmentName"
+                           class="form-control bg-dark text-white" />
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-warning">
+                    Update Department
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

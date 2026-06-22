@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<SupportDesk.Models.AssetRequest>
+
+@{
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+    ViewBag.Title = "Asset History";
+}
+
+<h2 class="mb-4">Asset Request History</h2>
+
+<table class="table table-dark table-hover">
+
+    <thead>
+        <tr>
+            <th>Asset Type</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AssetType</td>
+                <td>@item.Reason</td>
+                <td>
+
+                    @if (item.Status == "Approved")
+                    {
+                        <span class="badge bg-success">
+                            @item.Status
+                        </span>
+                    }
+                    else if (item.Status == "Rejected")
+                    {
+                        <span class="badge bg-danger">
+                            @item.Status
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">
+                            @item.Status
+                        </span>
+                    }
+
+                </td>
+
+                <td>
+                    @item.RequestDate.ToString("dd MMM yyyy")
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
